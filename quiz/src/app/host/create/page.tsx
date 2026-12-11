@@ -25,140 +25,119 @@ export default function CreateHost() {
 const questions = [
   {
     quiz_id: quiz.id,
-    question_text: "Question 1. वादी-ए-बतहा किस जगह का नाम था?\nوادیِ بطحاء کس جگہ کا نام تھا؟\nWhat place was Wadi-e-Batha the name of?",
-    options: ["Yasrab / یثرب", "Madeena / مدینہ", "Makka / مکہ", "Taif / طائف"],
+    question_text: "Question 1. उम्मुल हिन्द किनकी कुन्नीयत है?\nاُمُّ الہِند کِن کی کُنیت ہے؟\nWhose kunyah is \"Umm al-Hind\"?",
+    options: ["Ammi Khadeeja (RZ) / امی خدیجہؓ", "Ammi Ayesha (RZ) / امی عائشہؓ", "Mariyam (AS) / مریم علیہا السلام", "Bibi Fatima (RZ) / بی بی فاطمہؓ"],
+    correct_answer_index: 0,
+    time_limit: 15
+  },
+  {
+    quiz_id: quiz.id,
+    question_text: "Question 2. शेब-ए-अबू तालिब में क़ैद रहने की वजह से इनमें से किनका इन्तेक़ाल हुआ?\nشِعبِ ابی طالب میں محصور رہنے کی وجہ سے اِن میں سے کِن کا انتقال ہوا؟\nWhich of the following passed away due to the hardships of being confined in the Valley of Abu Talib (Shi'b Abi Talib)?",
+    options: ["Ammi Ayesha (RZ) / امی عائشہؓ", "Bibi Zainab (RZ) / بی بی زینبؓ", "Ammi Khadeeja (RZ) / امی خدیجہؓ", "Bibi Fatima (RZ) / بی بی فاطمہؓ"],
     correct_answer_index: 2,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 2. हज़रत इब्राहिम (अ॰) की दूसरी बीवी कौन थीं?\nحضرت ابراہیم علیہ السلام کی دوسری بیوی کون تھیں؟\nWho was the second wife of Hazrat Ibrahim (AS)?",
-    options: ["Sara / سارہ", "Hajra / ہاجرہ", "Samra / سمرہ", "Tuba / طوبیٰ"],
-    correct_answer_index: 1,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 3. हज़रत इब्राहिम (अ॰) के दूसरे बेटे कौन थे?\nحضرت ابراہیم علیہ السلام کے دوسرے بیٹے کون تھے؟\nWho was the second son of Hazrat Ibrahim (AS)?",
-    options: ["Ismail (AS) / اسماعیل علیہ السلام", "Ishaq (AS) / اسحاق علیہ السلام", "Yusuf (AS) / یوسف علیہ السلام", "None of these / ان میں سے کوئی نہیں"],
-    correct_answer_index: 0,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 4. हज़रत इस्माइल (अ॰) की शादी किस क़बीले में हुई?\nحضرت اسماعیلؑ کی شادی کس قبیلے میں ہوئی؟\nIn which tribe did Hazrat Ismail (AS) get married?",
-    options: ["Banu Jurhum / بنو جرہم", "Banu Asad / بنو اسد", "Banu Taim / بنو تیم", "Banu Adi / بنو عدی"],
-    correct_answer_index: 0,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 5. मक्के में सबसे पहला बुत कौन लाया?\nمکہ میں سب سے پہلا بت کون لایا؟\nWho brought the first idol to Makkah?",
-    options: ["Amr bin Madi / عمرو بن مادی", "Amr bin Luhai / عمرو بن لحی", "Abu Jahal / ابو جہل", "Abu Lahab / ابو لہب"],
-    correct_answer_index: 1,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 6. मक्के में सबसे पहली इमारत किसने बनवाई?\nمکہ میں سب سے پہلی عمارت کس نے بنوائی؟\nWho built the first building in Makkah?",
-    options: ["Qusai / قصی", "Kaab / کعب", "Hashim / ہاشم", "Abdul Muttalib / عبدالمطلب"],
-    correct_answer_index: 0,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 7. ज़मज़म के कुएँ को किसने पाटा था?\nزمزم کے کنویں کو کس نے پاٹا تھا؟\nWho filled up (buried) the well of Zamzam?",
-    options: ["Banu Jurhum / بنو جرہم", "Abraha / ابرہہ", "Hassan / حسان", "Rakhoon / رخون"],
-    correct_answer_index: 0,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 8. ख़ाना-ए-काबा पर पहला हमला किसने किया?\nخانۂ کعبہ پر پہلا حملہ کس نے کیا؟\nWho made the first attack on the Kaaba?",
-    options: ["Abraha / ابرہہ", "Abu Tahir Qarmati / ابو طاہر قرمطی", "Namrood / نمرود", "Hassan / حسان"],
+    question_text: "Question 3. अल्लाह ने इनमें से किनको सलाम भेजा?\nاللہ تعالیٰ نے اِن میں سے کِن کو سلام بھیجا؟\nTo which of the following did Allah send greetings (Salam)?",
+    options: ["Mariyam (AS) / مریم علیہا السلام", "Asiya / آسیہ", "Bibi Fatima (RZ) / بی بی فاطمہؓ", "Ammi Khadeeja (RZ) / امی خدیجہؓ"],
     correct_answer_index: 3,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 9. हज़रत इस्माइल (अ॰) के कितने बेटे थे?\nحضرت اسماعیلؑ کے کتنے بیٹے تھے؟\nHow many sons did Hazrat Ismail (AS) have?",
-    options: ["12", "2", "1", "7"],
-    correct_answer_index: 0,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 10. ज़बीहुल्लाह कौन से नबी हैं?\nذبیح اللہ کون سے نبی کو کہا جاتا ہے؟\nWhich Prophet is known as \"Zabiullah\"?",
-    options: ["Hazrat Ishaq (AS) / حضرت اسحاقؑ", "Hazrat Musa (AS) / حضرت موسیٰؑ", "Hazrat Ibrahim (AS) / حضرت ابراہیمؑ", "Hazrat Ismail (AS) / حضرت اسماعیلؑ"],
+    question_text: "Question 4. काबे से तअल्लुक़ रखने वाले ओहदों पर कौन फ़ाइज़ थे?\nکعبہ سے تعلق رکھنے والے عہدوں پر کون فائز تھے؟\nWho held the positions associated with the Kaaba?",
+    options: ["Ahle Yasrab / اہلِ یثرب", "Ahle Saqeef / اہلِ ثقیف", "Ahle Taif / اہلِ طائف", "Ahle Makka / اہلِ مکہ"],
     correct_answer_index: 3,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 11. शैबा असल नाम किनका था?\nشیبہ اصل نام کس کا تھا؟\nWhose real name was Shaiba?",
-    options: ["Abdul Muttalib / عبدالمطلب", "Abu Talib / ابو طالب", "Hashim / ہاشم", "Abd Manaf / عبد مناف"],
-    correct_answer_index: 0,
+    question_text: "Question 5. बाकूम कौन था?\nباقوم کون تھا؟\nWho was Baqum?",
+    options: ["Commander / سپہ سالار", "Soldier / سپاہی", "Carpenter / بڑھئی", "Mason (Rajgeer) / راج گیر"],
+    correct_answer_index: 3,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 12. ज़मज़म की खुदाई अब्दुल मुत्तलिब ने की।\nعبدالمطلب نے زمزم کے کنویں کی کھدائی کی۔\nAbdul Muttalib dug (re-discovered) the well of Zamzam.",
-    options: ["True / सही", "False / ग़लत"],
-    correct_answer_index: 0,
+    question_text: "Question 6. सुलेह कौन था?\nصلیح کون تھا؟\nWho was Sulayh?",
+    options: ["Commander / سپہ سالار", "Soldier / سپاہی", "Carpenter / بڑھئی", "Mason (Rajgeer) / راج گیر"],
+    correct_answer_index: 2,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 13. पहला हज हज़रत इब्राहिम (अ॰) और हज़रत इस्माइल (अ॰) ने किया।\nپہلا حج حضرت ابراہیمؑ اور حضرت اسماعیلؑ نے ادا کیا۔\nThe first Hajj was performed by Hazrat Ibrahim (AS) and Hazrat Ismail (AS).",
-    options: ["True / सही", "False / ग़लत"],
-    correct_answer_index: 0,
+    question_text: "Question 7. बाबुस्सफ़ा क्या है?\nبابُ الصفا کیا ہے؟\nWhat is Bab al-Safa?",
+    options: ["A mountain / ایک پہاڑ", "A building / ایک عمارت", "A fort / ایک قلعہ", "A door / ایک دروازہ"],
+    correct_answer_index: 3,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 14. क्या हज़रत अब्दुल्लाह भी ज़बीह कहलाते हैं?\nکیا حضرت عبداللہ کو بھی ذبیح کہا جاتا ہے؟\nIs Hazrat Abdullah also called \"Zabih\"?",
-    options: ["True / सही", "False / ग़लत"],
-    correct_answer_index: 0,
+    question_text: "Question 8. पहले ख़लीफ़ा कौन थे जिन्हें अमीरुल मोमिनीन कहा गया?\nامیر المومنین کہلانے والا پہلا خلیفہ کون تھا؟\nWho was the first Caliph to be called Ameerul Mumineen?",
+    options: ["Hazrat Abu Bakr (RZ) / حضرت ابوبکرؓ", "Hazrat Umar (RZ) / حضرت عمرؓ", "Hazrat Usman (RZ) / حضرت عثمانؓ", "Hazrat Hassan (RZ) / حضرت حسنؓ"],
+    correct_answer_index: 1,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 15. क्या हज़रत अब्दुल्लाह के बदले 10 ऊँटों की क़ुर्बानी दी गई?\nکیا حضرت عبداللہ کے بدلے 10 اونٹوں کی قربانی دی گئی؟\nWere 10 camels sacrificed in place of Hazrat Abdullah?",
+    question_text: "Question 9. किस ख़लीफ़ा ने हज़रत ख़ालिद बिन वलीद को सिपह-सालारी के ओहदे से माज़ूल कर के हज़रत अबू उबैदा को नया सिपह-सालार मुक़र्रर किया?\nکس خلیفہ نے حضرت خالد بن ولید کو کمانڈر انچیف کے عہدے سے ہٹا کر حضرت ابو عبیدہ کو نیا کمانڈر ان چیف مقرر کیا؟\nWhich Caliph removed Hazrat Khalid bin Waleed from the post of Commander-in-Chief and appointed Hazrat Abu Ubaida as the new Commander-in-Chief?",
+    options: ["Hazrat Ali (RZ) / حضرت علیؓ", "Hazrat Abu Bakr (RZ) / حضرت ابوبکرؓ", "Hazrat Umar (RZ) / حضرت عمرؓ", "Hazrat Muawiya (RZ) / حضرت معاویہؓ"],
+    correct_answer_index: 2,
+    time_limit: 15
+  },
+  {
+    quiz_id: quiz.id,
+    question_text: "Question 10. किस ख़लीफ़ा को \"ग़नी\" का ख़िताब दिया गया?\nکس خلیفہ کو غنی کا خطاب دیا گیا؟\nWhich Caliph was given the title of Ghani?",
+    options: ["Hazrat Abu Bakr (RZ) / حضرت ابوبکرؓ", "Hazrat Usman (RZ) / حضرت عثمانؓ", "Hazrat Ali (RZ) / حضرت علیؓ", "Hazrat Umar (RZ) / حضرت عمرؓ"],
+    correct_answer_index: 1,
+    time_limit: 15
+  },
+  {
+    quiz_id: quiz.id,
+    question_text: "Question 11. हज़रत अबू बक्र (रज़ि॰) का तअल्लुक़ किस क़बीले से था?\nحضرت ابوبکر رضی اللہ عنہ کا تعلق کس قبیلے سے تھا؟\nHazrat Abu Bakr (RZ) belonged to which tribe?",
+    options: ["Banu Kureza / بنو قریظہ", "Banu Taim / بنو تیم", "Banu Aas / بنو عاص", "Banu Hashim / بنو ہاشم"],
+    correct_answer_index: 1,
+    time_limit: 15
+  },
+  {
+    quiz_id: quiz.id,
+    question_text: "Question 12. काबे की तामीर के वक़्त हमारे नबी ﷺ की उम्र क्या थी?\nکعبہ کی تعمیر کے وقت ہمارے نبی ﷺ کی عمر کیا تھی؟\nHow old was our Prophet ﷺ at the time of the reconstruction of the Kaaba?",
+    options: ["40", "25", "35", "45"],
+    correct_answer_index: 2,
+    time_limit: 15
+  },
+  {
+    quiz_id: quiz.id,
+    question_text: "Question 13. हिजर-ए-अस्वद का इख़्तिलाफ़ हमारे नबी ﷺ ने नहीं सुलझाया था?\nکیا حجرِ اسود کے بارے میں ہونے والے اختلاف کو ہمارے نبی ﷺ نے حل نہیں کیا تھا؟\nDidn't our Prophet ﷺ resolve the dispute over the Black Stone (Hajar al-Aswad)?",
     options: ["True / सही", "False / ग़लत"],
     correct_answer_index: 1,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 16. क्या ज़मज़म की खुदाई में लोहे के हिरन निकले?\nکیا زمزم کی کھدائی کے دوران لوہے کے ہرن نکلے تھے؟\nDid iron deer come out during the excavation of Zamzam?",
+    question_text: "Question 14. हमारे नबी ﷺ से पहले मक्के में हज़रत इब्राहिम (अ॰) के दीन को मानने वाले बहुत से लोग थे।\nہمارے نبی ﷺ سے پہلے مکہ میں حضرت ابراہیمؑ کے دین کو ماننے والے بہت سے لوگ تھے۔\nBefore our Prophet ﷺ, there were many people in Makkah who followed the religion of Prophet Ibrahim (AS).",
     options: ["True / सही", "False / ग़लत"],
     correct_answer_index: 1,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 17. दारुन्नदवा की तामीर हज़रत हाशिम ने नहीं कराई।\nحضرت ہاشم نے دارالندوہ کی تعمیر نہیں کروائی۔\nHazrat Hashim did not construct Dar al-Nadwa.",
+    question_text: "Question 15. ग़ार-ए-हिरा मक्के से 6 किलोमीटर दूर है।\nغار حرا مکہ سے 6 کلومیٹر دور ہے۔\nGhar-e-Hira is 6 km away from Makkah.",
     options: ["True / सही", "False / ग़लत"],
     correct_answer_index: 0,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 18. मक्का वालों को पक्की इमारतें बनाने का हुक्म कुसई ने दिया।\nقصی نے مکہ والوں کو پکی عمارتیں بنانے کا حکم دیا۔\nQusai instructed the people of Makkah to build permanent (solid) houses.",
+    question_text: "Question 16. क्या अबुल आस अम्मी ख़दीजा (रज़ि॰) के भांजे थे?\nکیا ابوالعاص امی خدیجہؓ کے بھانجے تھے؟\nWas Abul Aas the nephew (sister's son) of Ammi Khadijah (RA)?",
     options: ["True / सही", "False / ग़लत"],
     correct_answer_index: 0,
     time_limit: 15
   },
   {
     quiz_id: quiz.id,
-    question_text: "Question 19. जब हज़रत अब्दुल मुत्तलिब ने ज़मज़म की खुदाई शुरू की तब उनके 10 बेटे थे।\nجب حضرت عبدالمطلب نے زمزم کی کھدائی شروع کی تو اُن کے 10 بیٹے تھے۔\nWhen Hazrat Abdul Muttalib began the excavation of Zamzam, he had 10 sons.",
-    options: ["True / सही", "False / ग़लत"],
-    correct_answer_index: 1,
-    time_limit: 15
-  },
-  {
-    quiz_id: quiz.id,
-    question_text: "Question 20. हज़रत इस्माइल (अ॰) रसूल थे।\nحضرت اسماعیلؑ رسول تھے۔\nHazrat Ismail (AS) was a Messenger (Rasool).",
+    question_text: "Question 17. हज़रत ज़ैद (रज़ि॰) के दादा का नाम शुरहबील था?\nکیا حضرت زیدؓ کے دادا کا نام شرحبیل تھا؟\nWas Hazrat Zayd's (RA) grandfather's name Sharhabil?",
     options: ["True / सही", "False / ग़लत"],
     correct_answer_index: 0,
     time_limit: 15
