@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 interface Question {
   id: string;
@@ -10,6 +11,7 @@ interface Question {
   options: string[];
   correct_answer_index: number;
   time_limit: number;
+  created_at: string;
 }
 
 const shapes = ['▲', '◆', '●', '■'];
@@ -36,15 +38,19 @@ export default function QuestionsPage() {
 
       const { data: qs } = await supabase
         .from('questions')
-        .select('id, question_text, options, correct_answer_index, time_limit')
-        .eq('quiz_id', quiz.id);
+        .select('id, question_text, options, correct_answer_index, time_limit, created_at')
+        .eq('quiz_id', quiz.id)
+        .order('created_at', { ascending: true });
 
       if (qs) {
-        // Sort by the Q.N number embedded in question_text (e.g. "Q.1 ...", "Q.12 ...")
+        // Questions are stored in order, so created_at is the real order. Older quizzes
+        // carry a "Question N." marker in the text and were saved in one batch, so fall
+        // back to that number when it is there.
         const sorted = [...qs].sort((a, b) => {
           const numA = parseInt(a.question_text.match(/Question\s*\.?\s*(\d+)/i)?.[1] ?? '0', 10);
           const numB = parseInt(b.question_text.match(/Question\s*\.?\s*(\d+)/i)?.[1] ?? '0', 10);
-          return numA - numB;
+          if (numA !== numB) return numA - numB;
+          return a.created_at.localeCompare(b.created_at);
         });
         setQuestions(sorted);
       }
@@ -53,6 +59,14 @@ export default function QuestionsPage() {
 
     fetchQuestions();
   }, []);
+
+  const times = questions.map((q) => q.time_limit);
+  const timingLabel =
+    times.length === 0
+      ? '—'
+      : Math.min(...times) === Math.max(...times)
+        ? `${times[0]}s each`
+        : `${Math.min(...times)}–${Math.max(...times)}s each`;
 
   if (loading) {
     return (
@@ -70,7 +84,9 @@ export default function QuestionsPage() {
           📋 Question Bank
         </h1>
         <p className="text-purple-300 font-semibold text-lg">{quizTitle}</p>
-        <p className="text-purple-400 text-sm mt-1">{questions.length} questions · 15s each</p>
+        <p className="text-purple-400 text-sm mt-1">
+          {questions.length} questions · {timingLabel}
+        </p>
       </div>
 
       {/* Questions */}
@@ -159,12 +175,12 @@ export default function QuestionsPage() {
 
       {/* Footer */}
       <div className="max-w-3xl mx-auto mt-10 text-center">
-        <a
+        <Link
           href="/host/create"
           className="inline-block bg-[#46178f] text-white font-black px-8 py-3 rounded-2xl shadow-lg hover:scale-105 transition-transform text-sm uppercase tracking-widest"
         >
           ← Back to Host
-        </a>
+        </Link>
       </div>
     </div>
   );
