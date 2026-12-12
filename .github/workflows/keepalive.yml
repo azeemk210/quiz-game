@@ -1,11 +1,20 @@
 name: Keepalive
 
-# Pings the deployed /api/keepalive endpoint every 3 days
-# so Supabase does not auto-pause the project.
+# Pings the deployed /api/keepalive endpoint, which runs a small query against
+# Supabase, so the project is not auto-paused for inactivity.
+#
+# This is the backup pinger. The primary one is the Vercel cron in
+# quiz/vercel.json, which keeps running even when this repository sits idle:
+# GitHub disables scheduled workflows in a public repo after 60 days without
+# activity (which is exactly what happened here between October and December
+# 2026). If this workflow stops running, re-enable it in the Actions tab.
+#
+# Note: a ping cannot wake a project that is already paused. That needs a
+# manual restore in the Supabase dashboard.
 on:
   schedule:
-    - cron: '0 12 */3 * *'   # 12:00 UTC every 3rd day of the month
-  workflow_dispatch:          # allow manual runs from the Actions tab
+    - cron: '0 12 * * *'    # 12:00 UTC daily
+  workflow_dispatch:         # allow manual runs from the Actions tab
 
 jobs:
   ping:
@@ -13,6 +22,8 @@ jobs:
     steps:
       - name: Ping keepalive endpoint
         run: |
-          curl --fail --show-error --silent \
+          # --fail-with-body: on a bad status, still print the body, which
+          # carries the Supabase error message the endpoint reports.
+          curl --fail-with-body --show-error --silent \
                --retry 3 --retry-delay 10 --max-time 30 \
                https://quiz-game-zvz6.vercel.app/api/keepalive
